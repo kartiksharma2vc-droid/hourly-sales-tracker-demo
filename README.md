@@ -4,14 +4,14 @@ A portfolio demo workbook for comparing hourly sales performance across today, D
 
 ## Workbook
 
-Open [Hourly_Sales_Tracker_Demo.xlsx](sanitized/Hourly_Sales_Tracker_Demo.xlsx) in Excel. The workbook includes:
+Open [Hourly_Sales_Tracker_Executive_Demo.xlsx](sanitized/Hourly_Sales_Tracker_Executive_Demo.xlsx) in Excel. The workbook opens to a leadership dashboard and includes:
 
-- **Dashboard** — GMV, units, ASP, period-over-period changes, and an end-of-day projection.
+- **Dashboard** — GMV, units, ASP, period-over-period changes, and an end-of-day estimate with color-coded variances.
 - **Hourly** — hourly sales and units compared across three days.
 - **FSN_Summary** — item-level summaries, variances, and projections.
 - **Raw sheets** — synthetic transaction data for each day.
 
-Change the cutoff hour in `Dashboard!B2` to update the comparisons and projections.
+Change the yellow cutoff-hour cell on the Dashboard to update the comparisons and estimate.
 
 ## Data and implementation
 
