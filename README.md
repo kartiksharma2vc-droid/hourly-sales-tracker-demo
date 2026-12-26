@@ -2,6 +2,12 @@
 
 A portfolio demo workbook for comparing hourly sales performance across today, D-1, and D-2.
 
+## Data source and refresh
+
+The intended source for a live deployment is an authorized Flipkart Seller Hub sales report, where available at the required cadence. This public demo is a prototype: it uses synthetic data and does not currently connect to Flipkart, Google Sheets, or a live database, and it does not refresh automatically.
+
+In a live setup, an approved report export or officially supported integration would load the raw-data tables; the dashboard formulas would then recalculate the comparisons and end-of-day estimate. The achievable refresh cadence depends on the report's availability and the permitted integration method.
+
 ## Workbook
 
 Open [Hourly_Sales_Tracker_Executive_Demo.xlsx](sanitized/Hourly_Sales_Tracker_Executive_Demo.xlsx) in Excel. The workbook opens to a leadership dashboard and includes:
