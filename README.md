@@ -11,7 +11,7 @@ Open [Hourly_Sales_Tracker_Executive_Demo.xlsx](sanitized/Hourly_Sales_Tracker_E
 - **FSN_Summary** — item-level summaries, variances, and projections.
 - **Raw sheets** — synthetic transaction data for each day.
 
-Change the yellow cutoff-hour cell on the Dashboard to update the comparisons and estimate.
+Change the yellow cutoff-hour cell on the Dashboard to update the comparisons and estimate. The synthetic Today data runs through hour 13, so the cutoff is limited to 0-13.
 
 ## Data and implementation
 

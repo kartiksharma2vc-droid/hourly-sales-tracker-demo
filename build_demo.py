@@ -17,6 +17,7 @@ price = [random.choice([99,129,149,199,249,299,399]) for _ in range(N_FSN)]
 weight = [random.random()**2 + .05 for _ in range(N_FSN)]
 hourw = [1,1,.5,.3,.3,.5,1.5,3,5,6,7,7,7.5,7,6,5,5,5.5,6,6.5,6,4,3,2]
 today = dt.date(2026,1,15)
+TODAY_MAX_HOUR = 13
 
 wb = Workbook()
 NAVY = "17365D"
@@ -82,7 +83,7 @@ ws["A1"].font=Font(bold=True,size=20,color=WHITE)
 ws["A1"].alignment=Alignment(vertical="center")
 ws.row_dimensions[1].height=38
 ws.merge_cells("A2:H2")
-ws["A2"]="LEADERSHIP SNAPSHOT  |  Today vs prior days  |  All figures are synthetic"
+ws["A2"]=f"REPORTING DATE: {today.strftime('%d %b %Y').upper()}  |  D-1 = prior day  |  D-2 = two days prior  |  SYNTHETIC DATA"
 ws["A2"].font=Font(size=11,color=MID_GREY,italic=True)
 ws["A2"].alignment=Alignment(vertical="center")
 ws.row_dimensions[2].height=24
@@ -97,14 +98,14 @@ ws["B4"].font=Font(bold=True,size=12,color=NAVY)
 ws["B4"].alignment=Alignment(horizontal="center",vertical="center")
 ws["B4"].border=Border(left=THIN_GREY,right=THIN_GREY,top=THIN_GREY,bottom=THIN_GREY)
 ws.merge_cells("C4:H4")
-ws["C4"]="Edit the yellow cell (0-23) to update all cutoff comparisons."
+ws["C4"]=f"Edit the yellow cell (0-{TODAY_MAX_HOUR}) to update all cutoff comparisons."
 ws["C4"].font=Font(size=10,color=MID_GREY,italic=True)
 ws["C4"].alignment=Alignment(vertical="center")
 ws.row_dimensions[4].height=28
-cutoff_validation=DataValidation(type="whole",operator="between",formula1="0",formula2="23")
-cutoff_validation.error="Enter a whole hour from 0 to 23."
+cutoff_validation=DataValidation(type="whole",operator="between",formula1="0",formula2=str(TODAY_MAX_HOUR))
+cutoff_validation.error=f"Enter a whole hour from 0 to {TODAY_MAX_HOUR}."
 cutoff_validation.errorTitle="Invalid cutoff hour"
-cutoff_validation.prompt="Use a 24-hour clock: 0 through 23."
+cutoff_validation.prompt=f"Today's synthetic data is available through hour {TODAY_MAX_HOUR}."
 cutoff_validation.promptTitle="Cutoff hour"
 cutoff_validation.showErrorMessage=True
 cutoff_validation.showInputMessage=True
@@ -117,9 +118,13 @@ ws["A6"].fill=PatternFill("solid",fgColor=NAVY)
 ws["A6"].font=Font(bold=True,color=WHITE,size=11)
 ws["A6"].alignment=Alignment(vertical="center")
 ws.row_dimensions[6].height=25
-for c,label in enumerate(["Metric","Today to cutoff","D-1 to cutoff","D-2 to cutoff","vs D-1","vs D-2","D-1 full day","Today estimate"],1):
+today_label=today.strftime("%d %b")
+d1_label=(today-dt.timedelta(1)).strftime("%d %b")
+d2_label=(today-dt.timedelta(2)).strftime("%d %b")
+for c,label in enumerate(["Metric",f"Today - {today_label}",f"D-1 - {d1_label}",f"D-2 - {d2_label}","vs D-1","vs D-2",f"D-1 full day - {d1_label}","Today EOD estimate"],1):
     ws.cell(7,c,label)
 hdr(ws,7,8)
+ws.row_dimensions[7].height=40
 
 def tot(sheet,col,cut=True):
     if cut: return f"=SUMIFS({sheet}!${col}:${col},{sheet}!$H:$H,\"<=\"&$B$4)"
@@ -167,7 +172,7 @@ ws.row_dimensions[34].height=24
 ws.freeze_panes="B7"
 
 # --- raw sheets
-raw("Raw_Today", today, 13, 55)
+raw("Raw_Today", today, TODAY_MAX_HOUR, 55)
 raw("Raw_D1", today-dt.timedelta(1), 23, 55)
 raw("Raw_D2", today-dt.timedelta(2), 23, 55)
 
@@ -244,7 +249,8 @@ rd["A1"].alignment=Alignment(vertical="center")
 rd.row_dimensions[1].height=34
 guide_rows=[
     ("Purpose","Compare GMV, units, and ASP for today against the prior two days, then view a simple end-of-day estimate."),
-    ("Cutoff","On Dashboard, change the yellow cutoff-hour cell (0-23). All cutoff comparisons update from that hour."),
+    ("Comparison days","D-1 is the prior day; D-2 is two days prior. The reporting date is shown on the Dashboard."),
+    ("Cutoff",f"On Dashboard, change the yellow cutoff-hour cell (0-{TODAY_MAX_HOUR}). All cutoff comparisons update from that hour."),
     ("Variances","Green means above the comparison day; red means below. Values are percentage changes."),
     ("Estimate","Today's estimate scales results to the cutoff by D-1's full-day-to-cutoff ratio. It is directional, not a forecast."),
     ("Tabs","Dashboard is the leadership view; Hourly shows the hourly trend; FSN_Summary shows item-level detail; Raw_* contains generated transactions."),
